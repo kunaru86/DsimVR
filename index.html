@@ -5,6 +5,8 @@
   <title>Operator's Physical Controller Drone Sim</title>
   <!-- A-Frame 1.5.0 -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <!-- Environment component for a basic landscape -->
+  <script src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
   
   <script>
     // Component to make platforms and objects float up and down
@@ -221,9 +223,12 @@
   </script>
 </head>
 <body>
-  <!-- Dark synthwave/abstract background and deep fog -->
-  <a-scene drone-flight-controller background="color: #030308" fog="type: exponential; color: #030308; density: 0.025">
+  <!-- Mixed environment scene -->
+  <a-scene drone-flight-controller>
     
+    <!-- Restored Procedural Landscape -->
+    <a-entity environment="preset: contact; groundColor: #112; grid: 1x1; dressingAmount: 60"></a-entity>
+
     <!-- Giant wireframe floor -->
     <a-plane rotation="-90 0 0" width="400" height="400" color="#00ffff" wireframe="true" opacity="0.15"></a-plane>
 
